@@ -37,6 +37,7 @@ export const navItems: NavItem[] = [
   { label: 'Business Audit', href: '/business-audit/' },
   { label: 'Business Turnaround', href: '/business-turnaround/' },
   { label: 'Tender & Grant Support', href: '/tender-grant-support/' },
+  { label: 'Tender Checker', href: '/tender-checker/' },
   { label: 'Marketing & Communications', href: '/marketing-communications/' },
   { label: 'Event & Community Growth', href: '/event-community-growth/' },
   { label: 'Contact', href: '/contact/' },
