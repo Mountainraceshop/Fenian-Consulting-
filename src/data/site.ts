@@ -6,7 +6,7 @@
 
 export const site = {
   name: 'Fenian Consulting',
-  domain: 'fenian-consulting.com.au',
+  domain: 'fenianparkconsulting.com.au',
   tagline: 'Practical strategy. Clear communication. Real-world recovery.',
   shortTagline: 'Strategy. Communication. Recovery.',
   defaultTitle: 'Fenian Consulting | Business Coaching, Marketing & Turnaround Support',
