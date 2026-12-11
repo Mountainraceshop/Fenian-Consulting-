@@ -1,131 +1,106 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
-import CtaBand from '../components/CtaBand.astro';
 
-const helps = [
+const services = [
   {
-    title: 'Tender responses',
-    text: 'Clear, compliant submissions for council, government and vendor-panel work that answer every question and meet the criteria.',
+    title: 'Bid or no-bid review',
+    text: 'Before you commit time to a tender, we review the scope, mandatory requirements, commercial terms and delivery capacity with you. You’ll know which issues to resolve and whether the opportunity is worth pursuing.',
   },
   {
-    title: 'Grant applications',
-    text: 'Well-structured grant applications that show why your project matters and how the funding will be used.',
+    title: 'Tender writing and coordination',
+    text: 'We map the response to the evaluation criteria, work with your team to gather project evidence and draft the response schedules. We can help with Commonwealth, state, territory, council and supplier panel submissions.',
   },
   {
-    title: 'Capability statements',
-    text: 'A sharp, professional summary of who you are and what you do, ready to send to buyers and panels.',
+    title: 'Draft review and lodgement checklist',
+    text: 'Already written a bid? We review it against the requirements and addenda, flag weak answers or missing attachments, and give you a list of fixes to work through before you lodge.',
   },
   {
-    title: 'Compliance & checking',
-    text: 'A careful read-through against the requirements so nothing is missed before you submit.',
+    title: 'Capability statements and evidence',
+    text: 'Build a reusable capability statement, project case studies and an evidence register covering areas such as licences, accreditations, insurance and key personnel.',
   },
-];
-
-const process = [
-  'Read the requirements and pick the right opportunities to chase',
-  'Map your strengths to the selection criteria',
-  'Write clear, evidence-based responses in plain English',
-  'Check formatting, attachments and compliance before submission',
+  {
+    title: 'Grant application support',
+    text: 'We help businesses, clubs and community organisations check eligibility, explain the project and its benefits, and pull together the budget and supporting documents.',
+  },
+  {
+    title: 'Procurement and contract support',
+    text: 'We help teams document procurement processes, develop guidance and training, prepare for contract negotiations and clarify obligations after award.',
+  },
 ];
 ---
 
 <Layout
-  title="Tender & Grant Support"
-  description="Well-written tender writing support and grant writing support for councils, vendor panels and funders. Fenian Consulting helps small and regional businesses present their work clearly."
+  title="Tender Writing, Reviews & Grant Support"
+  description="Get help deciding whether to bid, writing a tender, reviewing a draft or preparing a grant application. Find the Before You Bid tender checker from Fenian Park Consulting."
 >
   <PageHero
     eyebrow="Tender & Grant Support"
-    title="Present your business at its best — and win more work"
-    intro="Tenders and grants are often won or lost on how clearly you answer the questions. We help you put your best case forward."
-  />
+    title="Decide what to bid for. Build a stronger submission."
+    intro="Practical tender and procurement support for Australian businesses, clubs and community organisations. Get help with a live opportunity or prepare for the next one."
+  >
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/tender-checker/">View Before You Bid Tender Checker</a>
+      <a class="btn btn--secondary" href="#talk-tender">Discuss your tender</a>
+    </div>
+  </PageHero>
 
-  <section class="section">
-    <div class="container narrow">
-      <h2>Stop missing out on work you could win</h2>
-      <p>
-        Many good businesses miss out on tenders and grants — not because they
-        cannot do the work, but because the paperwork is rushed, confusing or
-        incomplete. Buyers and funders can only score what is in front of them.
-      </p>
-      <p>
-        Fenian Consulting helps small and regional businesses, clubs and
-        community organisations write clear, compliant submissions that show
-        exactly why they are the right choice.
-      </p>
+  <section class="section" aria-labelledby="checker-title">
+    <div class="container">
+      <div class="card checker">
+        <div>
+          <h2 id="checker-title">Before You Bid</h2>
+          <p>Build a checklist from a searchable tender PDF, a TXT file or criteria you paste in. Add a draft response to see which requirements could use stronger evidence, then download the assessment for your team.</p>
+        </div>
+        <div class="checker-action">
+          <p><strong>A$79 plus GST</strong> per tender</p>
+          <a class="btn btn--primary" href="/tender-checker/">See how the Tender Checker works</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section section--alt" aria-labelledby="services-title">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">How we help</span>
-        <h2>From confusing documents to confident submissions</h2>
+        <h2 id="services-title">Tender, grant and procurement services</h2>
+        <p class="lead">Book a review of one opportunity or get support through the full submission.</p>
       </div>
       <div class="card-grid">
-        {
-          helps.map((h) => (
-            <div class="card">
-              <h3>{h.title}</h3>
-              <p>{h.text}</p>
-            </div>
-          ))
-        }
+        {services.map(({ title, text }) => (
+          <div class="card">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container narrow">
-      <h2>Our approach</h2>
-      <ul class="ticks">
-        {process.map((p) => <li>{p}</li>)}
-      </ul>
-      <span class="price-tag">Price on application</span>
-      <div class="mt-2">
-        <a class="btn btn--primary" href="/contact/">Get Tender & Grant Help</a>
+  <section class="section" id="talk-tender">
+    <div class="container tender-contact">
+      <h2>Have a tender on your desk?</h2>
+      <p>Send the tender reference or listing link, the closing date and the help you need. Tell us whether you’re deciding to bid, starting a response or ready for a final review. We’ll confirm availability and quote for the scope before starting.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact/">Enquire about tender support</a>
       </div>
     </div>
   </section>
-
-  <CtaBand
-    heading="Have a tender or grant deadline coming up?"
-    text="Send us the details and we will help you put together a clear, compliant submission in time."
-  />
 </Layout>
 
 <style>
-  .narrow {
-    max-width: 760px;
+  .btn-row { margin-top: 1.5rem; }
+  .checker {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    align-items: center;
   }
-  .price-tag {
-    display: inline-block;
-    background: var(--color-accent-soft);
-    color: var(--color-accent-dark);
-    font-weight: 600;
-    padding: 0.35rem 0.85rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-  }
-  ul.ticks {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.5rem;
-  }
-  ul.ticks li {
-    position: relative;
-    padding-left: 1.6rem;
-    margin-bottom: 0.6rem;
-  }
-  ul.ticks li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 0.7rem;
-    height: 0.4rem;
-    border-left: 2px solid var(--color-accent);
-    border-bottom: 2px solid var(--color-accent);
-    transform: rotate(-45deg);
+  .checker p { margin-bottom: 0; }
+  .checker-action p { margin-bottom: 1rem; }
+  .tender-contact { max-width: 760px; }
+  #talk-tender { scroll-margin-top: 8rem; }
+  @media (max-width: 760px) {
+    .checker { grid-template-columns: 1fr; gap: 1.25rem; }
   }
 </style>
