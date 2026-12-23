@@ -18,7 +18,7 @@ export const site = {
   businessDescription:
     'Fenian Consulting provides practical business coaching, marketing, tender support, operational planning, communications, event growth and turnaround support for small businesses, regional businesses, sporting organisations, community groups and practical industries.',
   principal: 'Craig Dixon',
-  email: 'craig@fenian-consulting.com.au',
+  email: 'fenianparktrading@gmail.com',
   phone: 'To be confirmed',
   location: 'Regional Australia',
   bookingNote: 'We usually reply within one business day.',
@@ -36,6 +36,7 @@ export const navItems: NavItem[] = [
   { label: 'Business Coaching', href: '/business-coaching/' },
   { label: 'Business Audit', href: '/business-audit/' },
   { label: 'Business Turnaround', href: '/business-turnaround/' },
+  { label: 'Business Recovery Packages', href: '/business-recovery/' },
   { label: 'Tender & Grant Support', href: '/tender-grant-support/' },
   { label: 'Tender Checker', href: '/tender-checker/' },
   { label: 'Marketing & Communications', href: '/marketing-communications/' },
@@ -49,6 +50,7 @@ export const footerItems: NavItem[] = [
   { label: 'Services', href: '/services/' },
   { label: 'Business Coaching', href: '/business-coaching/' },
   { label: 'Business Turnaround', href: '/business-turnaround/' },
+  { label: 'Business Recovery Packages', href: '/business-recovery/' },
   { label: 'Tender & Grant Support', href: '/tender-grant-support/' },
   { label: 'Marketing & Communications', href: '/marketing-communications/' },
   { label: 'Contact', href: '/contact/' },
@@ -75,10 +77,10 @@ export const whatWeDo: Service[] = [
     href: '/business-audit/',
   },
   {
-    title: 'Business Turnaround',
+    title: 'Business Recovery Packages',
     summary:
       'Practical support for businesses under serious pressure to stabilise, rebuild and plan recovery.',
-    href: '/business-turnaround/',
+    href: '/business-recovery/',
   },
   {
     title: 'Marketing & Communications',
