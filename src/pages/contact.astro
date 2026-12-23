@@ -298,8 +298,15 @@ import { site } from '../data/site';
       } else {
         const body = ['Name: '+String(data.get('name') ?? ''), 'Email: '+String(data.get('email') ?? ''), 'Phone: '+String(data.get('phone') ?? ''), 'Business: '+String(data.get('organisation') ?? ''), '', String(data.get('message') ?? '')].join('\n');
         const subject = String(data.get('topic') ?? 'Consultation');
+        const mailto = 'mailto:fenianparktrading@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        // Many browsers and mail clients reject or truncate mailto URLs around 2,000 characters.
+        if (mailto.length > 2000) {
+          status.textContent = 'Your message is too long to open as an email draft. Please shorten it, or email fenianparktrading@gmail.com directly.';
+          status.classList.add('error');
+          return;
+        }
         status.textContent = 'Your email draft is opening. Please review and send it; if your email app does not open, email fenianparktrading@gmail.com directly.';
-        window.location.href = 'mailto:fenianparktrading@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        window.location.href = mailto;
       }
     });
   }
