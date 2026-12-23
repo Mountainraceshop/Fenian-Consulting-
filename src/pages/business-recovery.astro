@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+const packages = [
+ {name:'Business Performance Review',who:'For owners who need a clear diagnosis before committing to a bigger programme.',items:['Structured discovery conversation','Review of customer pipeline, pricing, margins and operating pressures using information supplied by the owner','Prioritised action plan and recommended next steps']},
+ {name:'30-Day Business Recovery',who:'For viable businesses that need a focused period of practical operational change.',items:['Initial performance review and agreed 30-day priorities','Weekly check-ins and actions for sales follow-up, workflow, expenditure controls and owner accountability','Progress review and next-stage recommendations']},
+ {name:'Ongoing Performance Coaching',who:'For owners who want ongoing discipline and a practical sounding board.',items:['Regular coaching and action tracking','Review of pipeline, customer retention, operating measures and workload','Monthly priorities and accountability, scoped to the business']}
+];
+const email = 'fenianparktrading@gmail.com';
+---
+<Layout title="Business Recovery Packages" description="Practical recovery and performance consulting for Australian trades, workshops, civil contractors and regional small businesses." socialTitle="Business under pressure? | Fenian Park Consulting" socialDescription="Choose a performance review, 30-day recovery programme or ongoing coaching.">
+ <PageHero eyebrow="Fenian Park Consulting" title="Get your business moving again." intro="When enquiries slow, margins tighten and the owner is doing everything, the answer is not another generic business course. Start with a clear diagnosis and a plan you can execute."/>
+ <section class="section"><div class="container"><h2>Choose the support you need</h2><div class="card-grid">
+ {packages.map(p=><article class="card"><h3>{p.name}</h3><p>{p.who}</p><ul>{p.items.map(item=><li>{item}</li>)}</ul><a class="btn btn--primary" href={'mailto:'+email+'?subject='+encodeURIComponent(p.name+' enquiry')}>Enquire by email</a></article>)}
+ </div><p>Scope and fees are confirmed in writing in AUD, plus GST where applicable, before engagement. Remote support available across Australia; on-site work by arrangement.</p></div></section>
+ <section class="section section--alt"><div class="container" style="max-width:780px"><h2>Start with a confidential conversation</h2><p>Tell us your name, business type, location, preferred contact number and the main operational issue. Please do not email bank statements, account credentials, employee records or other sensitive financial documents at this stage.</p><a class="btn btn--primary" href={'mailto:'+email+'?subject=Business%20Recovery%20enquiry'}>Email a recovery enquiry</a> <p>Opens your email application. Review and send the message yourself, or email <a href={'mailto:'+email}>{email}</a> directly.</p><p>We provide management and operational consulting, not legal, tax, financial product or insolvency advice. For debt or suspected insolvency, seek independent qualified professional advice promptly. No outcome or business survival is guaranteed.</p></div></section>
+</Layout>
