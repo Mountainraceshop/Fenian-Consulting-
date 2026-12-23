@@ -55,6 +55,7 @@ import { site } from '../data/site';
               <option value="Business Coaching">Business Coaching</option>
               <option value="Business Audit">Business Audit &amp; Action Plan</option>
               <option value="Business Turnaround">Business Turnaround</option>
+              <option value="Business Recovery Packages">Business Recovery Packages</option>
               <option value="Marketing & Communications">Marketing &amp; Communications</option>
               <option value="Tender & Grant Support">Tender &amp; Grant Support</option>
               <option value="Event & Community Growth">Event &amp; Community Growth</option>
@@ -67,7 +68,8 @@ import { site } from '../data/site';
             <textarea id="message" name="message" rows="5" required></textarea>
           </div>
 
-          <button type="submit" class="btn btn--primary">Send Message</button>
+          <button type="submit" class="btn btn--primary">Open email draft</button>
+          <p>Review and send the draft in your email application. Nothing is submitted automatically. You may also email us directly.</p>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -294,11 +296,10 @@ import { site } from '../data/site';
           if (submitButton) submitButton.disabled = false;
         }
       } else {
-        // No endpoint configured yet — confirm on page so the form is testable.
-        const name = String(data.get('name') ?? '').trim();
-        form.reset();
-        status.textContent = `Thanks ${name}! Your message is ready. Connect a form handler (see the code comment) to start receiving submissions, or email craig@fenian-consulting.com.au directly in the meantime.`;
-        status.classList.add('success');
+        const body = ['Name: '+String(data.get('name') ?? ''), 'Email: '+String(data.get('email') ?? ''), 'Phone: '+String(data.get('phone') ?? ''), 'Business: '+String(data.get('organisation') ?? ''), '', String(data.get('message') ?? '')].join('\n');
+        const subject = String(data.get('topic') ?? 'Consultation');
+        status.textContent = 'Your email draft is opening. Please review and send it; if your email app does not open, email fenianparktrading@gmail.com directly.';
+        window.location.href = 'mailto:fenianparktrading@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       }
     });
   }
