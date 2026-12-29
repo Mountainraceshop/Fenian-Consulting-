@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+const email='fenianparktrading@gmail.com';
+const stages=['Customer enquiry captured','Draft quote prepared for review','Approved quote sent by staff','Job scheduled after acceptance','Invoice draft checked by staff','Service reminder with consent'];
+---
+<Layout title="Practical AI for Small Business" description="AI workflow implementation for Australian workshops, trades and service businesses.">
+<PageHero eyebrow="Fenian Park Consulting" title="Spend less time on paperwork. More time running your business." intro="Practical AI implementation for workshops, trades and service businesses. Start with the systems you already use."/>
+<section class="section"><div class="container"><h2>From enquiry to repeat business</h2><div class="card-grid"><article class="card"><h3>Workflow assessment</h3><p>Identify repetitive administration, missed enquiries and delays. Establish a baseline and prioritise improvements.</p></article><article class="card"><h3>Implementation pilot</h3><p>Configure one agreed workflow using compatible existing tools, with testing, approval controls and staff training.</p></article><article class="card"><h3>Ongoing improvement</h3><p>Measure time saved, response times and quote follow-up. Expand only where the results justify the cost.</p></article></div></div></section>
+<section class="section section--alt"><div class="container"><h2>Try an illustrative workshop workflow</h2><p>Sample data only. Nothing is sent, booked or invoiced.</p><div class="card"><label for="job">Example job</label><select id="job"><option>Motorcycle suspension service</option><option>Equipment repair</option><option>Property maintenance</option></select><button id="demo" class="btn btn--primary" type="button">Show workflow</button><ol id="steps" hidden>{stages.map(s=><li>{s}</li>)}</ol><p id="result" aria-live="polite"></p></div><h2>Estimate the time you could recover</h2><div class="card"><label for="jobs">Enquiries per week</label><input id="jobs" type="number" min="0" max="10000" value="20"/><label for="mins">Estimated minutes saved per enquiry</label><input id="mins" type="number" min="0" max="120" value="10"/><p><strong id="hours">3.3 hours per week</strong></p><p>Illustrative estimate, not a guaranteed saving. Actual results depend on workflow and integration.</p></div></div></section>
+<section class="section"><div class="container"><h2>Start with a workflow assessment</h2><p>Tell us what software you use and which administrative task consumes the most time. We will agree scope and fees in AUD before engagement. No new subscriptions without your approval. Customer data, access permissions and human approval are addressed before implementation.</p><a class="btn btn--primary" href={'mailto:'+email+'?subject=Practical%20AI%20workflow%20assessment'}>Enquire by email</a><p>Or email <a href={'mailto:'+email}>{email}</a>. Do not send customer records or passwords at this stage.</p></div></section>
+</Layout>
+<script>
+const job=document.querySelector<HTMLSelectElement>('#job');
+document.querySelector('#demo')?.addEventListener('click',()=>{const steps=document.querySelector<HTMLOListElement>('#steps');if(steps)steps.hidden=false;const result=document.querySelector('#result');if(result)result.textContent='Example workflow for '+job?.value+'. Staff approve quotes, bookings and invoices before any external action.';});
+const jobs=document.querySelector<HTMLInputElement>('#jobs'),mins=document.querySelector<HTMLInputElement>('#mins');
+function calc(){const h=document.querySelector('#hours');if(h&&jobs&&mins)h.textContent=jobs.checkValidity()&&mins.checkValidity()?(Math.max(0,Number(jobs.value))*Math.max(0,Number(mins.value))/60).toFixed(1)+' hours per week':'Enter valid values';}
+jobs?.addEventListener('input',calc);mins?.addEventListener('input',calc);
+</script>
