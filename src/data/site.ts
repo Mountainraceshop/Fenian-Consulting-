@@ -33,6 +33,7 @@ export const navItems: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
   { label: 'Services', href: '/services/' },
+  { label: 'Practical AI', href: '/practical-ai/' },
   { label: 'Business Coaching', href: '/business-coaching/' },
   { label: 'Business Audit', href: '/business-audit/' },
   { label: 'Business Turnaround', href: '/business-turnaround/' },
@@ -109,8 +110,8 @@ export const whatWeDo: Service[] = [
   {
     title: 'AI & Small Business Systems',
     summary:
-      'Sensible, low-cost tools and systems that save time and take pressure off busy owners.',
-    href: '/contact/',
+      'Practical AI workflow implementation for enquiries, quotes, scheduling and follow-ups.',
+    href: '/practical-ai/',
   },
 ];
 
